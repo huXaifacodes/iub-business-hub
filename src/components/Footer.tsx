@@ -3,14 +3,14 @@ import logo from "./logo.jpg";
 
 const Footer = () => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-  const scrollToSection = (id) => {
+  const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) element.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <footer className="bg-navy-dark text-primary-foreground relative overflow-hidden">
-      {/* Top Decorative Bar */}
+    <footer className="bg-[#0b1233] text-white relative overflow-hidden shadow-glow-footer">
+      {/* Top Decorative Glow Bar */}
       <div className="h-1 bg-gold-gradient shadow-lg" />
 
       {/* Subtle Pattern Overlay */}
@@ -30,10 +30,10 @@ const Footer = () => {
               <img
                 src={logo}
                 alt="IUB Business Hub Logo"
-                className="w-14 h-14 bg-gold-gradient rounded-xl shadow-gold object-contain animate-pulse"
+                className="w-14 h-14 bg-gold-gradient rounded-xl shadow-glow animate-pulse"
               />
               <div>
-                <h3 className="font-serif font-bold text-2xl tracking-wide text-gradient-gold">
+                <h3 className="font-serif font-bold text-2xl tracking-wide text-gradient-gold glow-text">
                   IUB Business Hub
                 </h3>
                 <span className="text-gold text-sm font-medium uppercase tracking-wider">
@@ -50,7 +50,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-serif font-semibold text-lg mb-5 uppercase tracking-wider text-gold">
+            <h4 className="font-serif font-semibold text-lg mb-5 uppercase tracking-wider text-gold glow-text">
               Quick Links
             </h4>
             <ul className="space-y-3">
@@ -74,7 +74,7 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h4 className="font-serif font-semibold text-lg mb-5 uppercase tracking-wider text-gold">
+            <h4 className="font-serif font-semibold text-lg mb-5 uppercase tracking-wider text-gold glow-text">
               Contact
             </h4>
             <ul className="space-y-4">
@@ -87,7 +87,7 @@ const Footer = () => {
                   key={index}
                   className="flex items-start gap-3 text-primary-foreground/70 hover:text-gold transition-colors"
                 >
-                  <div className="w-9 h-9 bg-gold/10 rounded-lg flex items-center justify-center group hover:scale-110 transition-transform">
+                  <div className="w-9 h-9 bg-gold/10 rounded-lg flex items-center justify-center group hover:scale-110 transition-transform shadow-glow">
                     <item.icon className="w-4 h-4 text-gold" />
                   </div>
                   <span className="text-sm">{item.text}</span>
@@ -120,12 +120,24 @@ const Footer = () => {
             className="flex items-center gap-2 text-primary-foreground/60 hover:text-gold transition-colors text-sm"
           >
             Back to top
-            <div className="w-8 h-8 bg-primary-foreground/10 rounded-lg flex items-center justify-center hover:bg-gold hover:text-navy-dark transition-all">
+            <div className="w-8 h-8 bg-primary-foreground/10 rounded-lg flex items-center justify-center hover:bg-gold hover:text-navy-dark transition-all shadow-glow">
               <ArrowUp className="w-4 h-4" />
             </div>
           </button>
         </div>
       </div>
+
+      {/* Footer Glow Styles */}
+      <style>
+        {`
+          .glow-text {
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.9);
+          }
+          .shadow-glow-footer {
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.15), 0 0 60px rgba(255, 215, 0, 0.08) inset;
+          }
+        `}
+      </style>
     </footer>
   );
 };

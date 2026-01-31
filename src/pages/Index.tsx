@@ -1,36 +1,39 @@
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import HeroCarousel from "@/components/HeroCarousel";
 import ProductGrid from "@/components/ProductGrid";
+import BlogsSection from "@/components/ui/BlogsSection";
 import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
-import { Helmet } from "react-helmet";
+import AutoSignIn from "@/components/ui/AutoSignIn";
 
-const Index = () => {
+export default function Index() {
+  const [userName, setUserName] = useState<string | null>(null);
+
   return (
-    <>
-      <Helmet>
-        <title>IUB Business Hub - Student Entrepreneurs Platform</title>
-        <meta
-          name="description"
-          content="Discover innovative products created by talented students of The Islamia University of Bahawalpur. Shop handcrafted goods, services, and more from student entrepreneurs."
-        />
-        <meta
-          name="keywords"
-          content="IUB, student products, business hub, entrepreneurship, Islamia University Bahawalpur"
-        />
-      </Helmet>
+    <div className="min-h-screen bg-background">
+      {/* Navbar */}
+      <Navbar userName={userName} />
 
-      <div className="min-h-screen bg-background">
-        <Navbar />
-        <main>
-          <HeroCarousel />
+      {/* Ask for Name */}
+      {!userName && <AutoSignIn onSignedIn={setUserName} />}
+
+      {/* Page Content */}
+      <main className="pt-16">
+        <HeroCarousel />
+
+        <section id="products">
           <ProductGrid />
-          <AboutSection />
-        </main>
-        <Footer />
-      </div>
-    </>
-  );
-};
+        </section>
 
-export default Index;
+        <section id="blogs">
+          <BlogsSection />
+        </section>
+
+        <AboutSection />
+
+        <Footer />
+      </main>
+    </div>
+  );
+}
